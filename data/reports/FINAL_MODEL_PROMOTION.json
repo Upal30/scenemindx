@@ -1,0 +1,312 @@
+{
+  "schema_version": "scenemindx_phase6_6_r2_promotion_v1",
+  "all_original_v6_v10_models_retained_active": true,
+  "decisions": {
+    "01": {
+      "feature_id": "01",
+      "candidate_name": "r2_candidate_f01",
+      "previous_active_model": "feature_01_automatic_event_timeline_v8.pt + Phase5EventTimelineEngine",
+      "active_model": "feature_01_automatic_event_timeline_v8.pt + Phase5EventTimelineEngine",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": true,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": true,
+        "5_independent_final_test": true,
+        "6_correct_checkpoint_reload": true,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "02": {
+      "feature_id": "02",
+      "candidate_name": "r2_candidate_f02",
+      "previous_active_model": "feature_02_multi_event_reasoning_v8.pt + Phase5MultiEventEngine",
+      "active_model": "feature_02_multi_event_reasoning_v8.pt + Phase5MultiEventEngine",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": true,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": true,
+        "5_independent_final_test": true,
+        "6_correct_checkpoint_reload": true,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": true
+      },
+      "failed_gates": [
+        "8_beats_baseline"
+      ]
+    },
+    "03": {
+      "feature_id": "03",
+      "candidate_name": "r2_candidate_f03",
+      "previous_active_model": "feature_03_event_sequence_analysis_v7.pt + Phase5EventSequenceEngine",
+      "active_model": "feature_03_event_sequence_analysis_v7.pt + Phase5EventSequenceEngine",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": true,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": true,
+        "5_independent_final_test": true,
+        "6_correct_checkpoint_reload": true,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "04": {
+      "feature_id": "04",
+      "candidate_name": "r2_candidate_f04",
+      "previous_active_model": "feature_04_temporal_relationship_graph_v8.pt + UnifiedEventObjectGraph",
+      "active_model": "feature_04_temporal_relationship_graph_v8.pt + UnifiedEventObjectGraph",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "05": {
+      "feature_id": "05",
+      "candidate_name": "r2_candidate_f05",
+      "previous_active_model": "feature_05_object_centric_temporal_memory_v8.pt + ByteStyleMultiObjectTracker + OSNet-AIN",
+      "active_model": "feature_05_object_centric_temporal_memory_v8.pt + ByteStyleMultiObjectTracker + OSNet-AIN",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "06": {
+      "feature_id": "06",
+      "candidate_name": "r2_candidate_f06",
+      "previous_active_model": "feature_06_event_to_object_relationship_v8.pt + Phase5EventObjectEngine",
+      "active_model": "feature_06_event_to_object_relationship_v8.pt + Phase5EventObjectEngine",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "07": {
+      "feature_id": "07",
+      "candidate_name": "r2_candidate_f07",
+      "previous_active_model": "feature_07_event_chain_analysis_v10.pt + Phase5EventChainEngine",
+      "active_model": "feature_07_event_chain_analysis_v10.pt + Phase5EventChainEngine",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "08": {
+      "feature_id": "08",
+      "candidate_name": "r2_candidate_f08",
+      "previous_active_model": "feature_08_event_replay_v8.pt + Phase5EventReplayEngine",
+      "active_model": "feature_08_event_replay_v8.pt + Phase5EventReplayEngine",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": true,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": true,
+        "5_independent_final_test": true,
+        "6_correct_checkpoint_reload": true,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "09": {
+      "feature_id": "09",
+      "candidate_name": "r2_candidate_f09",
+      "previous_active_model": "feature_09_interactive_event_graph_v8.pt + InteractiveEventGraphHardener",
+      "active_model": "feature_09_interactive_event_graph_v8.pt + InteractiveEventGraphHardener",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "10": {
+      "feature_id": "10",
+      "candidate_name": "r2_candidate_f10",
+      "previous_active_model": "feature_10_hdeap_human_evidence_v10.pt + Phase2 HDEAPv2 + Phase5 HDEAPv3",
+      "active_model": "feature_10_hdeap_human_evidence_v10.pt + Phase2 HDEAPv2 + Phase5 HDEAPv3",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": true
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline"
+      ]
+    },
+    "11": {
+      "feature_id": "11",
+      "candidate_name": "r2_candidate_f11",
+      "previous_active_model": "feature_11_partial_ai_manipulation_localizer_v6.onnx",
+      "active_model": "feature_11_partial_ai_manipulation_localizer_v6.onnx",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    },
+    "12": {
+      "feature_id": "12",
+      "candidate_name": "r2_candidate_f12",
+      "previous_active_model": "Qwen/Qwen3-1.7B + feature_12_chatbot_adapter_fixed",
+      "active_model": "Qwen/Qwen3-1.7B + feature_12_chatbot_adapter_fixed",
+      "promotion_status": "CANDIDATE_NOT_PROMOTED",
+      "promoted": false,
+      "gates": {
+        "1_valid_training_labels": false,
+        "2_source_video_disjoint_data": true,
+        "3_no_detected_leakage": true,
+        "4_appropriate_validation": false,
+        "5_independent_final_test": false,
+        "6_correct_checkpoint_reload": false,
+        "7_inference_compatibility": true,
+        "8_beats_baseline": false,
+        "9_calibration_evaluated": false
+      },
+      "failed_gates": [
+        "1_valid_training_labels",
+        "4_appropriate_validation",
+        "5_independent_final_test",
+        "6_correct_checkpoint_reload",
+        "8_beats_baseline",
+        "9_calibration_evaluated"
+      ]
+    }
+  }
+}

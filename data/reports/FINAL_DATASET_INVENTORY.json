@@ -1,0 +1,47 @@
+{
+  "schema_version": "scenemindx_phase6_6_r2_dataset_inventory_v1",
+  "total_downloaded_gb": 0.55,
+  "budget_gb": 5.0,
+  "locked_nextgqa_180_overlap": 0,
+  "acquired_datasets": [
+    {
+      "name": "lmms-lab/TempCompass",
+      "license": "Research (ungated HF)",
+      "videos": 410,
+      "annotations": 7540,
+      "size_mib": 399.42,
+      "status": "DOWNLOADED_AND_CACHED"
+    },
+    {
+      "name": "sayakpaul/ucf101-subset",
+      "license": "Research (ungated HF)",
+      "videos": 405,
+      "annotations": 405,
+      "size_mib": 164.27,
+      "status": "DOWNLOADED_AND_CACHED"
+    },
+    {
+      "name": "NExT-GQA V10 held-out predictions (locked)",
+      "license": "Research",
+      "videos": 180,
+      "annotations": 1002,
+      "size_mib": 0.46,
+      "status": "LOCKED_CALIBRATION_TEST_ONLY"
+    }
+  ],
+  "split_manifest": {
+    "tempcompass_video_counts": {
+      "train": 287,
+      "validation": 41,
+      "calibration": 41,
+      "test": 41
+    },
+    "ucf101_group_counts": {
+      "train": 175,
+      "validation": 25,
+      "calibration": 25,
+      "test": 25
+    },
+    "leakage_verified_zero": true
+  }
+}

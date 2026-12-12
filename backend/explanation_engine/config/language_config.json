@@ -1,0 +1,19 @@
+{
+  "supported_languages": ["en", "bn", "banglish"],
+  "default_language": "en",
+  "script_detection": {
+    "bengali_unicode_range": "0980-09FF",
+    "banglish_markers": [
+      "ki", "kono", "hocche", "hoyeche", "ghoteche", "keno", "kothay",
+      "kokhon", "ke", "kar", "ei", "videote", "video", "dekha", "jacche",
+      "bolen", "bolo", "bujhao", "bakkhya", "somporko", "prothom", "porer",
+      "tarpor", "aage", "pore", "manush", "gach", "gari", "bike", "bag",
+      "ashole", "ki holo", "kivabe", "amar", "tumi", "apni"
+    ]
+  },
+  "response_policy": {
+    "bn_default_script": "bengali",
+    "banglish_response_script": "bengali",
+    "keep_technical_terms_natural": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "onnxruntime": "onnxruntime-gpu 1.32.0",
+ "measured_on": "NVIDIA A100-SXM4-80GB, CUDA execution provider, arena_extend_strategy kSameAsRequested, cudnn_conv_algo_search HEURISTIC; peak is process total in GiB including the CUDA context; time is the median of 5 runs after 2 warm-up runs",
+ "onnx_opset": 17,
+ "batch_axis": "dynamic",
+ "n_frames": 64,
+ "encoder_chunk": 16,
+ "outputs": [
+  "fake_prob",
+  "logits",
+  "frame_contrib",
+  "patch_contrib",
+  "gate"
+ ],
+ "files": {
+  "model.onnx": {
+   "precision": "float32",
+   "peak_vram_gb": {
+    "batch1": 6.81,
+    "batch2": 11.8
+   },
+   "seconds_per_clip": {
+    "batch1": 0.55,
+    "batch2": 0.53
+   }
+  },
+  "model.fp16.onnx": {
+   "precision": "float16",
+   "peak_vram_gb": {
+    "batch1": 2.93,
+    "batch2": 4.46
+   },
+   "seconds_per_clip": {
+    "batch1": 0.42,
+    "batch2": 0.41
+   }
+  }
+ },
+ "pytorch_bf16_reference": {
+  "precision": "bfloat16 autocast",
+  "peak_vram_gb": {
+   "batch1": 4.99,
+   "batch2": 7.19
+  },
+  "seconds_per_clip": {
+   "batch1": 0.21,
+   "batch2": 0.21
+  }
+ }
+}

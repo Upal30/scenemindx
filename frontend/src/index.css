@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #07111F;
+  --bg-secondary: #0B1726;
+  --bg-panel: #102033;
+  --accent-cyan: #00C8FF;
+  --accent-blue: #2585FF;
+  --accent-purple: #A855F7;
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-critical: #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reference-video inspired futuristic dark-navy glass panel with cyan rim */
+.smx-panel {
+  background: linear-gradient(165deg, rgba(16, 32, 51, 0.92) 0%, rgba(11, 23, 38, 0.96) 100%);
+  border: 1px solid rgba(0, 200, 255, 0.16);
+  box-shadow:
+    0 8px 32px rgba(2, 8, 20, 0.55),
+    inset 0 1px 0 rgba(0, 200, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.smx-panel:hover {
+  border-color: rgba(0, 200, 255, 0.34);
+  box-shadow:
+    0 10px 36px rgba(0, 200, 255, 0.09),
+    inset 0 1px 0 rgba(0, 200, 255, 0.16);
+}
+
+.smx-panel-active {
+  border-color: rgba(0, 200, 255, 0.52);
+  box-shadow:
+    0 0 24px rgba(0, 200, 255, 0.16),
+    inset 0 0 18px rgba(37, 133, 255, 0.08);
+}
+
+.smx-kpi-card {
+  background: linear-gradient(145deg, rgba(16, 32, 51, 0.95) 0%, rgba(9, 19, 34, 0.96) 100%);
+  border: 1px solid rgba(0, 200, 255, 0.18);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(0, 200, 255, 0.12);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.smx-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--kpi-glow, #00C8FF), transparent);
+  opacity: 0.75;
+}
+
+.smx-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(0, 200, 255, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 85% 8%, rgba(168, 85, 247, 0.06) 0%, transparent 38%),
+    linear-gradient(rgba(0, 200, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Radar ring animation inspired by reference video 00:06 hotspot */
+@keyframes smx-radar-pulse {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.92;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.smx-radar-ring {
+  animation: smx-radar-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle neon scan shimmer for active loading states */
+@keyframes smx-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.smx-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(16, 32, 51, 0.7) 25%,
+    rgba(0, 200, 255, 0.14) 50%,
+    rgba(16, 32, 51, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  animation: smx-shimmer 1.8s infinite linear;
+}
+
+/* Thin futuristic scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 17, 31, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 200, 255, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 200, 255, 0.52);
+}
+
+/* React Flow dark theme overrides */
+.react-flow__background {
+  background-color: #07111F !important;
+}
+.react-flow__controls button {
+  background-color: #102033 !important;
+  border-color: rgba(0, 200, 255, 0.25) !important;
+  color: #cbd5e1 !important;
+}
+.react-flow__controls button:hover {
+  background-color: #17304d !important;
+  color: #00C8FF !important;
+}
+.react-flow__minimap {
+  background-color: #0B1726 !important;
+  border: 1px solid rgba(0, 200, 255, 0.2) !important;
+}
+
+/* Accessibility: honor prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,7 @@
+# Research Contributions
+
+1. **Unified 8 GB VRAM Sequential Multi-Foundation Video Intelligence:** Coordinates CLIP ViT-B/32, R3D-18, SSDLite320, OSNet-AIN, BLIP-base, MARS ONNX, Qwen3-1.7B QLoRA, and Qwen3-4B-Instruct sequentially under a single-worker GPU lock without OOM on consumer 8 GB laptop GPUs.
+2. **Hypothesis-Driven Evidence Acquisition and Analysis Pipeline (HDEAP, F10):** Multi-scale evidence retrieval with duration-penalized ranking, strict contradiction safeguards (low similarity never equals verified contradiction), and held-out NExT-GQA Platt calibration (`ECE = 0.0297` at IoU >= 0.30).
+3. **Inference-Time Perception & Tracking Quality Control (`perception_qc.py`):** Native-resolution bounding-box rescaling, class-aware confidence calibration, cross-class duplicate-anchor NMS, full-frame background-anchor anomaly guards, perspective-foreshortening single-camera track recovery, and 5-metric person-count differentiation.
+4. **Evidence-Grounded Lightweight Temporal RAG (F13) & Bilingual (EN/BN) Explanation Engine:** Strict separation of confirmed detector/tracker outputs, unverified event proposals, image-level BLIP captions, low-confidence Kinetics-400 actions, and F11 forensic attributions.
+5. **Scientific Honesty & Reproducibility Discipline:** Unpromoted Round 2 candidates (including negative temporal-reversal findings on frozen 8-bin features) are transparently documented rather than hidden or overstated.

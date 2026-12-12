@@ -1,0 +1,70 @@
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+node_modules/
+dist/
+build/
+coverage/
+
+# Local environment & secrets (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# Runtime data, uploads, databases, caches & logs
+data/uploads/*
+!data/uploads/.gitkeep
+data/rag/*
+!data/rag/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+logs/
+*.log
+tmp/
+.cache/
+
+# Large external pretrained model caches (downloaded via scripts/download_models.py)
+models/shared_pretrained/hf_cache/*
+!models/shared_pretrained/hf_cache/.gitkeep
+models/shared_pretrained/torch_cache/*
+!models/shared_pretrained/torch_cache/.gitkeep
+models/shared_pretrained/blip_image_captioning_base/*
+!models/shared_pretrained/blip_image_captioning_base/.gitkeep
+# External 758 MB MARS ONNX deployment prerequisite (not stored in Git)
+models/active_checkpoints/feature_11_partial_ai_manipulation_localizer_v6.onnx
+
+# Raw videos, private surveillance media & external datasets
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+datasets/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

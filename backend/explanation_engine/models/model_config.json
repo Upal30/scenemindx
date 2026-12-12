@@ -1,0 +1,26 @@
+{
+  "primary_model": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "runtime": "transformers_4bit",
+    "license": "apache-2.0",
+    "quantization": "4bit_nf4_double_quant",
+    "estimated_vram_gb": 3.1,
+    "cache_dir": "models/shared_pretrained/hf_cache",
+    "multilingual": ["en", "bn", "100+ languages"],
+    "independent_of_f01_f12": true
+  },
+  "ollama_fallback": {
+    "model_name": "qwen3.5:4b",
+    "runtime": "ollama_cuda",
+    "base_url": "http://127.0.0.1:11434",
+    "keep_alive": "0"
+  },
+  "external_provider": {
+    "enabled_by_env": ["SCENEMINDX_EXPLAIN_API_URL", "SCENEMINDX_EXPLAIN_API_KEY"],
+    "hardcoded_secrets": false
+  },
+  "deterministic_fallback": {
+    "enabled": true,
+    "purpose": "Used only when no LLM runtime is reachable or when claim verification rejects hallucinated output."
+  }
+}

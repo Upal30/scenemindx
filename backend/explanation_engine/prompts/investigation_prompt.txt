@@ -1,0 +1,5 @@
+For hypothesis investigation (HDEAP / F10) or manipulation forensics (MARS / F11):
+- Separate supporting evidence candidates from potential counter-signals.
+- Explicitly note when evidence_candidates_count == 0 (report NO_VERIFIED_EVIDENCE_CANDIDATES rather than SUPPORTED_CANDIDATE_EVIDENCE).
+- Keep MARS forensic attribution strictly separate from semantic event evidence.
+- State clearly what requires human verification.

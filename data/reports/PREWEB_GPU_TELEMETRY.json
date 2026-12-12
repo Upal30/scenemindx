@@ -1,0 +1,10 @@
+{
+  "schema_version": "scenemindx_preweb_gpu_telemetry_v1",
+  "hardware": "NVIDIA GeForce RTX 3070 Laptop GPU (8,191.5 MiB VRAM)",
+  "benchmark_scope": "SYNTHETIC_SOFTWARE_SMOKE_ONLY",
+  "all_profiles_within_8gb_budget": true,
+  "phase4_9stage_perception_peak_vram_mb": 794.86,
+  "phase5_all_7_features_peak_vram_mb": 794.86,
+  "phase6_integrated_perception_mars_qwen3_peak_vram_mb": 2406.88,
+  "active_stage_after_release": null
+}

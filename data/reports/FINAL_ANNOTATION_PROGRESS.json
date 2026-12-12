@@ -1,0 +1,8 @@
+{
+  "schema_version": "scenemindx_phase6_6_r2_annotation_progress_v1",
+  "real_videos_preannotated": 8,
+  "pending_review_count": 101,
+  "human_verified_count": 0,
+  "status": "HUMAN_ANNOTATION_PENDING",
+  "review_cli": "phase6_6/round2_completion/annotation/review_cli.py"
+}

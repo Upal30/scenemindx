@@ -1,0 +1,972 @@
+{
+  "split_manifest": {
+    "tempcompass_video_counts": {
+      "train": 287,
+      "validation": 41,
+      "calibration": 41,
+      "test": 41
+    },
+    "ucf101_group_counts": {
+      "train": 175,
+      "validation": 25,
+      "calibration": 25,
+      "test": 25
+    },
+    "leakage_verified_zero": true
+  },
+  "feature_01_ucf101_action_adapter": {
+    "dataset": "sayakpaul/ucf101-subset (10 classes, gXX-group-disjoint)",
+    "train_samples": 284,
+    "val_samples": 42,
+    "cal_samples": 40,
+    "test_samples": 39,
+    "best_val_macro_f1": 0.982222,
+    "zero_shot_clip_baseline_test": {
+      "accuracy": 0.7949,
+      "macro_f1": 0.866667
+    },
+    "trained_adapter_test": {
+      "accuracy": 0.8718,
+      "macro_f1": 0.879832,
+      "acc_ci95": {
+        "point": 0.8718,
+        "ci95_low": 0.7179,
+        "ci95_high": 1.0
+      }
+    },
+    "calibration": {
+      "data_gate": {
+        "gate_passed": false,
+        "status": "CALIBRATION_INSUFFICIENT_DATA",
+        "num_samples": 40,
+        "num_distinct_videos": 25,
+        "positive_count": 20,
+        "negative_count": 20,
+        "reasons": [
+          "need >= 200 independent predictions (have 40)",
+          "need >= 30 independent source videos (have 25)"
+        ]
+      },
+      "temperature": 1.0,
+      "raw_classwise_ece": 0.093191,
+      "calibrated_classwise_ece": 0.093191
+    },
+    "checkpoint": "feature_01_ucf101_temporal_adapter_v1.pt"
+  },
+  "feature_02_tempcompass_yesno_adapter": {
+    "dataset": "lmms-lab/TempCompass yes_no (410 real videos, video-disjoint 70/10/10/10)",
+    "train_samples": 1714,
+    "val_samples": 224,
+    "cal_samples": 241,
+    "test_samples": 274,
+    "best_val_macro_f1": 0.510368,
+    "zero_shot_clip_baseline_test": {
+      "accuracy": 0.5328,
+      "macro_f1": 0.518056
+    },
+    "trained_adapter_test": {
+      "accuracy": 0.562,
+      "macro_f1": 0.545681,
+      "acc_ci95": {
+        "point": 0.562,
+        "ci95_low": 0.5138,
+        "ci95_high": 0.6095
+      }
+    },
+    "calibration": {
+      "data_gate": {
+        "gate_passed": true,
+        "status": "CALIBRATION_DATA_SUFFICIENT",
+        "num_samples": 241,
+        "num_distinct_videos": 41,
+        "positive_count": 121,
+        "negative_count": 120,
+        "reasons": []
+      },
+      "calibration_status": "CALIBRATED_WITH_HELD_OUT_DATA",
+      "raw_test": {
+        "ece": 0.040691,
+        "brier": 0.244613,
+        "nll": 0.681679
+      },
+      "temperature_scaling": {
+        "temperature": 1.7526,
+        "ece": 0.033719,
+        "brier": 0.245575,
+        "nll": 0.68405
+      },
+      "platt_scaling": {
+        "ece": 0.053376,
+        "brier": 0.245626,
+        "nll": 0.684254,
+        "reliability_bins": [
+          {
+            "bin_range": [
+              0.0,
+              0.1
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.1,
+              0.2
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.2,
+              0.3
+            ],
+            "count": 1,
+            "avg_conf": 0.268,
+            "avg_acc": 0.0,
+            "gap": 0.268
+          },
+          {
+            "bin_range": [
+              0.3,
+              0.4
+            ],
+            "count": 3,
+            "avg_conf": 0.3722,
+            "avg_acc": 0.3333,
+            "gap": 0.0389
+          },
+          {
+            "bin_range": [
+              0.4,
+              0.5
+            ],
+            "count": 99,
+            "avg_conf": 0.481,
+            "avg_acc": 0.404,
+            "gap": 0.077
+          },
+          {
+            "bin_range": [
+              0.5,
+              0.6
+            ],
+            "count": 170,
+            "avg_conf": 0.5222,
+            "avg_acc": 0.5588,
+            "gap": 0.0367
+          },
+          {
+            "bin_range": [
+              0.6,
+              0.7
+            ],
+            "count": 1,
+            "avg_conf": 0.6122,
+            "avg_acc": 1.0,
+            "gap": 0.3878
+          },
+          {
+            "bin_range": [
+              0.7,
+              0.8
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.8,
+              0.9
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.9,
+              1.0
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          }
+        ],
+        "coverage_risk": [
+          {
+            "target_coverage": 0.2,
+            "actual_coverage": 0.2007,
+            "selective_accuracy": 0.5455,
+            "risk": 0.4545
+          },
+          {
+            "target_coverage": 0.4,
+            "actual_coverage": 0.4015,
+            "selective_accuracy": 0.5818,
+            "risk": 0.4182
+          },
+          {
+            "target_coverage": 0.6,
+            "actual_coverage": 0.5985,
+            "selective_accuracy": 0.5549,
+            "risk": 0.4451
+          },
+          {
+            "target_coverage": 0.8,
+            "actual_coverage": 0.7993,
+            "selective_accuracy": 0.5205,
+            "risk": 0.4795
+          },
+          {
+            "target_coverage": 1.0,
+            "actual_coverage": 1.0,
+            "selective_accuracy": 0.5,
+            "risk": 0.5
+          }
+        ]
+      },
+      "isotonic_pava": {
+        "ece": 0.025838,
+        "brier": 0.247214,
+        "nll": 0.687596
+      },
+      "beta_calibration": {
+        "ece": 0.050711,
+        "brier": 0.246284,
+        "nll": 0.68562
+      },
+      "split_conformal_alpha_0_10": {
+        "q_hat": 0.5358,
+        "target_coverage": 0.9,
+        "empirical_test_coverage": 0.9197
+      }
+    },
+    "checkpoint": "feature_02_tempcompass_yesno_adapter_v1.pt"
+  },
+  "feature_03_tempcompass_order_adapter": {
+    "dataset": "lmms-lab/TempCompass chronological vs reversed (410 real videos, video-disjoint 70/10/10/10)",
+    "train_samples": 574,
+    "val_samples": 82,
+    "cal_samples": 82,
+    "test_samples": 82,
+    "best_val_macro_f1": 0.511905,
+    "random_baseline_test": {
+      "accuracy": 0.5,
+      "macro_f1": 0.5
+    },
+    "trained_adapter_test": {
+      "accuracy": 0.4878,
+      "macro_f1": 0.487805,
+      "reversal_sensitivity_prob_delta": -0.0122,
+      "acc_ci95": {
+        "point": 0.4878,
+        "ci95_low": 0.3415,
+        "ci95_high": 0.6341
+      }
+    },
+    "calibration": {
+      "data_gate": {
+        "gate_passed": false,
+        "status": "CALIBRATION_INSUFFICIENT_DATA",
+        "num_samples": 82,
+        "num_distinct_videos": 41,
+        "positive_count": 41,
+        "negative_count": 41,
+        "reasons": [
+          "need >= 200 independent predictions (have 82)"
+        ]
+      },
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA",
+      "raw_test": {
+        "ece": 0.196356,
+        "brier": 0.301628,
+        "nll": 0.827655
+      },
+      "temperature_scaling": {
+        "temperature": 11481.2141,
+        "ece": 0.012213,
+        "brier": 0.25,
+        "nll": 0.693148
+      },
+      "platt_scaling": {
+        "ece": 0.047867,
+        "brier": 0.253797,
+        "nll": 0.701205,
+        "reliability_bins": [
+          {
+            "bin_range": [
+              0.0,
+              0.1
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.1,
+              0.2
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.2,
+              0.3
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.3,
+              0.4
+            ],
+            "count": 6,
+            "avg_conf": 0.348,
+            "avg_acc": 0.6667,
+            "gap": 0.3186
+          },
+          {
+            "bin_range": [
+              0.4,
+              0.5
+            ],
+            "count": 35,
+            "avg_conf": 0.4604,
+            "avg_acc": 0.4571,
+            "gap": 0.0033
+          },
+          {
+            "bin_range": [
+              0.5,
+              0.6
+            ],
+            "count": 35,
+            "avg_conf": 0.5399,
+            "avg_acc": 0.5429,
+            "gap": 0.003
+          },
+          {
+            "bin_range": [
+              0.6,
+              0.7
+            ],
+            "count": 6,
+            "avg_conf": 0.6326,
+            "avg_acc": 0.3333,
+            "gap": 0.2993
+          },
+          {
+            "bin_range": [
+              0.7,
+              0.8
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.8,
+              0.9
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.9,
+              1.0
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          }
+        ],
+        "coverage_risk": [
+          {
+            "target_coverage": 0.2,
+            "actual_coverage": 0.1951,
+            "selective_accuracy": 0.5625,
+            "risk": 0.4375
+          },
+          {
+            "target_coverage": 0.4,
+            "actual_coverage": 0.4024,
+            "selective_accuracy": 0.5152,
+            "risk": 0.4848
+          },
+          {
+            "target_coverage": 0.6,
+            "actual_coverage": 0.5976,
+            "selective_accuracy": 0.5102,
+            "risk": 0.4898
+          },
+          {
+            "target_coverage": 0.8,
+            "actual_coverage": 0.8049,
+            "selective_accuracy": 0.5303,
+            "risk": 0.4697
+          },
+          {
+            "target_coverage": 1.0,
+            "actual_coverage": 1.0,
+            "selective_accuracy": 0.5,
+            "risk": 0.5
+          }
+        ]
+      },
+      "isotonic_pava": {
+        "ece": 0.13853,
+        "brier": 0.280172,
+        "nll": 0.807522
+      },
+      "beta_calibration": {
+        "ece": 0.040674,
+        "brier": 0.253487,
+        "nll": 0.700516
+      },
+      "split_conformal_alpha_0_10": {
+        "q_hat": 0.5847,
+        "target_coverage": 0.9,
+        "empirical_test_coverage": 0.878
+      }
+    },
+    "checkpoint": "feature_03_tempcompass_order_adapter_v1.pt"
+  },
+  "feature_08_tempcompass_matching_adapter": {
+    "dataset": "lmms-lab/TempCompass caption_matching (1,503 real pairs, video-disjoint 70/10/10/10)",
+    "train_samples": 354,
+    "val_samples": 48,
+    "cal_samples": 47,
+    "test_samples": 52,
+    "best_val_macro_f1": 0.599824,
+    "zero_shot_clip_baseline_test": {
+      "accuracy": 0.5962,
+      "macro_f1": 0.588701
+    },
+    "trained_adapter_test": {
+      "accuracy": 0.5192,
+      "macro_f1": 0.504384,
+      "acc_ci95": {
+        "point": 0.5192,
+        "ci95_low": 0.3953,
+        "ci95_high": 0.6491
+      }
+    },
+    "calibration": {
+      "data_gate": {
+        "gate_passed": false,
+        "status": "CALIBRATION_INSUFFICIENT_DATA",
+        "num_samples": 47,
+        "num_distinct_videos": 41,
+        "positive_count": 23,
+        "negative_count": 24,
+        "reasons": [
+          "need >= 200 independent predictions (have 47)"
+        ]
+      },
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA",
+      "raw_test": {
+        "ece": 0.164474,
+        "brier": 0.253055,
+        "nll": 0.713188
+      },
+      "temperature_scaling": {
+        "temperature": 2.5819,
+        "ece": 0.11481,
+        "brier": 0.242799,
+        "nll": 0.679147
+      },
+      "platt_scaling": {
+        "ece": 0.125342,
+        "brier": 0.242329,
+        "nll": 0.677877,
+        "reliability_bins": [
+          {
+            "bin_range": [
+              0.0,
+              0.1
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.1,
+              0.2
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.2,
+              0.3
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.3,
+              0.4
+            ],
+            "count": 10,
+            "avg_conf": 0.3552,
+            "avg_acc": 0.1,
+            "gap": 0.2552
+          },
+          {
+            "bin_range": [
+              0.4,
+              0.5
+            ],
+            "count": 25,
+            "avg_conf": 0.4618,
+            "avg_acc": 0.56,
+            "gap": 0.0982
+          },
+          {
+            "bin_range": [
+              0.5,
+              0.6
+            ],
+            "count": 14,
+            "avg_conf": 0.5384,
+            "avg_acc": 0.5,
+            "gap": 0.0384
+          },
+          {
+            "bin_range": [
+              0.6,
+              0.7
+            ],
+            "count": 2,
+            "avg_conf": 0.6137,
+            "avg_acc": 0.5,
+            "gap": 0.1137
+          },
+          {
+            "bin_range": [
+              0.7,
+              0.8
+            ],
+            "count": 1,
+            "avg_conf": 0.7457,
+            "avg_acc": 0.0,
+            "gap": 0.7457
+          },
+          {
+            "bin_range": [
+              0.8,
+              0.9
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.9,
+              1.0
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          }
+        ],
+        "coverage_risk": [
+          {
+            "target_coverage": 0.2,
+            "actual_coverage": 0.1923,
+            "selective_accuracy": 0.4,
+            "risk": 0.6
+          },
+          {
+            "target_coverage": 0.4,
+            "actual_coverage": 0.4038,
+            "selective_accuracy": 0.4762,
+            "risk": 0.5238
+          },
+          {
+            "target_coverage": 0.6,
+            "actual_coverage": 0.5962,
+            "selective_accuracy": 0.4839,
+            "risk": 0.5161
+          },
+          {
+            "target_coverage": 0.8,
+            "actual_coverage": 0.8077,
+            "selective_accuracy": 0.5238,
+            "risk": 0.4762
+          },
+          {
+            "target_coverage": 1.0,
+            "actual_coverage": 1.0,
+            "selective_accuracy": 0.4423,
+            "risk": 0.5577
+          }
+        ]
+      },
+      "isotonic_pava": {
+        "ece": 0.098245,
+        "brier": 0.250357,
+        "nll": 0.917069
+      },
+      "beta_calibration": {
+        "ece": 0.116903,
+        "brier": 0.246976,
+        "nll": 0.689838
+      },
+      "split_conformal_alpha_0_10": {
+        "q_hat": 0.6086,
+        "target_coverage": 0.9,
+        "empirical_test_coverage": 0.9423
+      }
+    },
+    "checkpoint": "feature_08_tempcompass_matching_adapter_v1.pt"
+  },
+  "feature_10_locked_nextgqa_calibration": {
+    "source_artifact": "[REDACTED_PATH]",
+    "split_protocol": "Strictly source-video-disjoint 90 calibration videos / 90 held-out test videos",
+    "calibration_samples": 501,
+    "test_samples": 501,
+    "caveat": "Raw V10 neural logits were not exported in F10_human_evidence_predictions.json; this real held-out calibration evaluates localization reliability using window conciseness (1 - duration_fraction). Full raw-logit calibration requires exporting raw V10/HDEAP scores.",
+    "gate_iou_0_30": {
+      "gate_passed": true,
+      "status": "CALIBRATION_DATA_SUFFICIENT",
+      "num_samples": 501,
+      "num_distinct_videos": 90,
+      "positive_count": 144,
+      "negative_count": 357,
+      "reasons": []
+    },
+    "gate_iou_0_50": {
+      "gate_passed": true,
+      "status": "CALIBRATION_DATA_SUFFICIENT",
+      "num_samples": 501,
+      "num_distinct_videos": 90,
+      "positive_count": 73,
+      "negative_count": 428,
+      "reasons": []
+    },
+    "iou_0_30_calibration": {
+      "raw_uncalibrated_proxy": {
+        "ece": 0.130877,
+        "brier": 0.200062,
+        "nll": 0.839472
+      },
+      "platt_calibrated": {
+        "ece": 0.029691,
+        "brier": 0.191272,
+        "nll": 0.570668,
+        "reliability_bins": [
+          {
+            "bin_range": [
+              0.0,
+              0.1
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.1,
+              0.2
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.2,
+              0.3
+            ],
+            "count": 501,
+            "avg_conf": 0.2872,
+            "avg_acc": 0.2575,
+            "gap": 0.0297
+          },
+          {
+            "bin_range": [
+              0.3,
+              0.4
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.4,
+              0.5
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.5,
+              0.6
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.6,
+              0.7
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.7,
+              0.8
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.8,
+              0.9
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.9,
+              1.0
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          }
+        ],
+        "coverage_risk_curve": [
+          {
+            "target_coverage": 0.2,
+            "actual_coverage": 0.1996,
+            "selective_accuracy": 0.39,
+            "risk": 0.61
+          },
+          {
+            "target_coverage": 0.4,
+            "actual_coverage": 0.3992,
+            "selective_accuracy": 0.355,
+            "risk": 0.645
+          },
+          {
+            "target_coverage": 0.6,
+            "actual_coverage": 0.6008,
+            "selective_accuracy": 0.3256,
+            "risk": 0.6744
+          },
+          {
+            "target_coverage": 0.8,
+            "actual_coverage": 0.8004,
+            "selective_accuracy": 0.2968,
+            "risk": 0.7032
+          },
+          {
+            "target_coverage": 1.0,
+            "actual_coverage": 1.0,
+            "selective_accuracy": 0.2575,
+            "risk": 0.7425
+          }
+        ]
+      },
+      "isotonic_calibrated": {
+        "ece": 0.008751,
+        "brier": 0.184852,
+        "nll": 0.554301
+      },
+      "beta_calibrated": {
+        "ece": 0.069384,
+        "brier": 0.188405,
+        "nll": 0.563498
+      },
+      "split_conformal_alpha_0_10": {
+        "q_hat": 0.7152,
+        "target_coverage": 0.9,
+        "empirical_test_coverage": 0.9741
+      }
+    },
+    "iou_0_50_calibration": {
+      "raw_uncalibrated_proxy": {
+        "ece": 0.176726,
+        "brier": 0.14611,
+        "nll": 0.520976
+      },
+      "platt_calibrated": {
+        "ece": 0.043833,
+        "brier": 0.093208,
+        "nll": 0.336908,
+        "reliability_bins": [
+          {
+            "bin_range": [
+              0.0,
+              0.1
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.1,
+              0.2
+            ],
+            "count": 501,
+            "avg_conf": 0.1456,
+            "avg_acc": 0.1018,
+            "gap": 0.0438
+          },
+          {
+            "bin_range": [
+              0.2,
+              0.3
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.3,
+              0.4
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.4,
+              0.5
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.5,
+              0.6
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.6,
+              0.7
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.7,
+              0.8
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.8,
+              0.9
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          },
+          {
+            "bin_range": [
+              0.9,
+              1.0
+            ],
+            "count": 0,
+            "avg_conf": null,
+            "avg_acc": null
+          }
+        ],
+        "coverage_risk_curve": [
+          {
+            "target_coverage": 0.2,
+            "actual_coverage": 0.1996,
+            "selective_accuracy": 0.2,
+            "risk": 0.8
+          },
+          {
+            "target_coverage": 0.4,
+            "actual_coverage": 0.3992,
+            "selective_accuracy": 0.145,
+            "risk": 0.855
+          },
+          {
+            "target_coverage": 0.6,
+            "actual_coverage": 0.6008,
+            "selective_accuracy": 0.1362,
+            "risk": 0.8638
+          },
+          {
+            "target_coverage": 0.8,
+            "actual_coverage": 0.8004,
+            "selective_accuracy": 0.1172,
+            "risk": 0.8828
+          },
+          {
+            "target_coverage": 1.0,
+            "actual_coverage": 1.0,
+            "selective_accuracy": 0.1018,
+            "risk": 0.8982
+          }
+        ]
+      },
+      "isotonic_calibrated": {
+        "ece": 0.041286,
+        "brier": 0.088771,
+        "nll": 0.390658
+      },
+      "beta_calibrated": {
+        "ece": 0.04338,
+        "brier": 0.092456,
+        "nll": 0.33396
+      },
+      "split_conformal_alpha_0_10": {
+        "q_hat": 0.8537,
+        "target_coverage": 0.9,
+        "empirical_test_coverage": 0.9521
+      }
+    }
+  },
+  "peak_vram_mb": 745.44
+}

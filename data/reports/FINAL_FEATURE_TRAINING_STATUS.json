@@ -1,0 +1,62 @@
+{
+  "schema_version": "scenemindx_phase6_6_r2_training_status_v1",
+  "trained_candidates_count": 4,
+  "candidates_beating_zeroshot_baseline": [
+    "feature_01_ucf101_temporal_adapter_v1.pt",
+    "feature_02_tempcompass_yesno_adapter_v1.pt"
+  ],
+  "honest_negative_findings": [
+    "feature_03_tempcompass_order_adapter_v1.pt",
+    "feature_08_tempcompass_matching_adapter_v1.pt"
+  ],
+  "features": {
+    "01": {
+      "training_status": "TRAINED_WITH_VALID_DATA",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "02": {
+      "training_status": "TRAINED_WITH_VALID_DATA",
+      "calibration_status": "CALIBRATED_WITH_HELD_OUT_DATA"
+    },
+    "03": {
+      "training_status": "CANDIDATE_NOT_PROMOTED",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "04": {
+      "training_status": "TRAINING_BLOCKED_NO_VALID_DATA",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "05": {
+      "training_status": "TRAINING_BLOCKED_NO_VALID_DATA",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "06": {
+      "training_status": "HUMAN_ANNOTATION_PENDING",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "07": {
+      "training_status": "TRAINING_BLOCKED_NO_VALID_DATA",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "08": {
+      "training_status": "CANDIDATE_NOT_PROMOTED",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "09": {
+      "training_status": "HUMAN_ANNOTATION_PENDING",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "10": {
+      "training_status": "CALIBRATED_WITH_HELD_OUT_DATA",
+      "calibration_status": "CALIBRATED_WITH_HELD_OUT_DATA"
+    },
+    "11": {
+      "training_status": "INFERENCE_ONLY",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    },
+    "12": {
+      "training_status": "HUMAN_ANNOTATION_PENDING",
+      "calibration_status": "CALIBRATION_INSUFFICIENT_DATA"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "scenemindx_phase6_6_r2_blockers_v1",
+  "remaining_blockers": [
+    {
+      "id": "R2-BLK-01",
+      "category": "HUMAN_ANNOTATION_PENDING",
+      "details": "101 real TempCompass pre-annotations queued in review_queue/pending_review_queue.jsonl; awaiting actual human approval/rejection via review_cli.py."
+    },
+    {
+      "id": "R2-BLK-02",
+      "category": "TRACKING_AND_MANIPULATION_DATASETS",
+      "details": "MOT17/VisDrone (F04/F05) and localized manipulation datasets (F11) exceed the 5 GB cap or require manual access approval."
+    },
+    {
+      "id": "R2-BLK-03",
+      "category": "FROZEN_BIN_DIRECTIONAL_SYMMETRY",
+      "details": "F03 honest negative finding (0.4878): frozen 8-bin CLIP/R3D pooled features are nearly direction-invariant; fine-grained directional ordering requires optical flow or unpooled frame-level temporal backbones."
+    }
+  ]
+}
