@@ -41,7 +41,6 @@ from app.config import (
     SCENEMINDX_ROOT,
     SCENEMINDX_UPLOAD_DIR,
 )
-from app.perception_qc import install_perception_qc_into_hardened_api
 from feature_13_rag.api import create_rag_router
 from feature_13_rag.rag_engine import EvidenceRAGEngine
 from integration.scenemindx_connector import SceneMindXConnector
@@ -61,7 +60,6 @@ from phase6.api.unified_api import (
     sanitize_api_payload,
 )
 from phase6.schemas.contracts import RequestMode
-from pre_web_readiness.api_hardening.hardened_api import PreWebHardenedAPI
 from pre_web_readiness.model_registry.registry import UnifiedPreWebModelRegistry
 from pre_web_readiness.security.guards import (
     ALLOWED_VIDEO_EXTENSIONS,
@@ -72,6 +70,16 @@ from pre_web_readiness.security.guards import (
     TokenBucketRateLimiter,
     VideoUploadValidator,
 )
+
+# API metadata constants matching PreWebHardenedAPI (avoids eager torch import at boot)
+API_VERSION = "v1"
+DEFAULT_TIMEOUT_SECONDS = 180
+CORS_CONFIG = {
+    "allow_origins": ["http://localhost:3000", "http://localhost:5173"],
+    "allow_methods": ["GET", "POST", "OPTIONS"],
+    "allow_headers": ["Authorization", "Content-Type", "X-Tenant-ID"],
+    "allow_credentials": False,
+}
 
 # ---------------------------------------------------------------------------
 # App & Hardened Backend Initialization
@@ -91,7 +99,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=PreWebHardenedAPI.CORS_CONFIG["allow_origins"] + ["http://127.0.0.1:5173", "http://127.0.0.1:3000"],
+    allow_origins=CORS_CONFIG["allow_origins"] + ["http://127.0.0.1:5173", "http://127.0.0.1:3000"],
     allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Tenant-ID"],
@@ -105,13 +113,16 @@ _upload_validator = VideoUploadValidator(
 )
 _rate_limiter = TokenBucketRateLimiter(max_requests=60, window_seconds=60.0)
 _auth = AuthHookInterface(require_auth=bool(os.environ.get("SCENEMINDX_API_TOKEN")))
-_hardened_api_instance: Optional[PreWebHardenedAPI] = None
+_hardened_api_instance: Optional[Any] = None
 
 
-def _get_hardened_api() -> PreWebHardenedAPI:
+def _get_hardened_api() -> Any:
     """Lazy-initialize PreWebHardenedAPI on first GPU inference request for fast server boot."""
     global _hardened_api_instance
     if _hardened_api_instance is None:
+        from app.perception_qc import install_perception_qc_into_hardened_api
+        from pre_web_readiness.api_hardening.hardened_api import PreWebHardenedAPI
+
         _hardened_api_instance = install_perception_qc_into_hardened_api(
             PreWebHardenedAPI(
                 allowed_upload_root=UPLOAD_ROOT,
@@ -611,12 +622,12 @@ def get_system_health() -> Dict[str, Any]:
     return sanitize_api_payload(
         {
             "status_code": 200,
-            "api_version": PreWebHardenedAPI.API_VERSION,
+            "api_version": API_VERSION,
             "readiness_verdict": "READY_FOR_WEB_INTEGRATION_WITH_RESEARCH_LIMITATIONS",
             "production_ready": False,
             "model_registry_ok": reg_check["all_imports_ok"] and reg_check["all_checkpoints_exist"],
-            "cors_config": PreWebHardenedAPI.CORS_CONFIG,
-            "timeout_seconds": PreWebHardenedAPI.DEFAULT_TIMEOUT_SECONDS,
+            "cors_config": CORS_CONFIG,
+            "timeout_seconds": DEFAULT_TIMEOUT_SECONDS,
             "gpu_telemetry": {"active_stage": None, "lazy_uninitialized": True},
             "endpoints": UnifiedSceneMindAPI.ENDPOINT_SPEC,
         }

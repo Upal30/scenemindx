@@ -20,10 +20,11 @@ from __future__ import annotations
 
 import re
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
-from phase6.orchestrator.unified_orchestrator import UnifiedSceneMindOrchestrator
+if TYPE_CHECKING:
+    from phase6.orchestrator.unified_orchestrator import UnifiedSceneMindOrchestrator
 from phase6.schemas.contracts import JobRecord, RequestMode
 
 _PATH_KEYS = {"video_path", "evidence_store_path", "path", "source_report", "sqlite_path", "jsonl_path"}
