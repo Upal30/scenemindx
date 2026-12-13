@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430" role="img" aria-label="SceneMindX System Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111F"/>
+      <stop offset="100%" stop-color="#0C1B2E"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00C8FF"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="430" rx="14" fill="url(#archBg)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="32" y="38" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">SceneMindX Modular Architecture (8 GB VRAM Sequential Execution)</text>
+  <text x="32" y="58" fill="#94A3B8" font-family="Consolas, monospace" font-size="11">Single-Pass Decode → Shared Perception → Core 12 Feature Modules → Unified Orchestration &amp; Evidence Fusion → Explanation &amp; F13 Evidence-RAG</text>
+
+  <!-- Stage 1 -->
+  <rect x="26" y="92" width="150" height="125" rx="10" fill="#102033" stroke="#00C8FF" stroke-width="1.5"/>
+  <text x="101" y="116" fill="#00C8FF" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">1. VIDEO INPUT</text>
+  <text x="101" y="142" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">Shared Decoder</text>
+  <text x="101" y="162" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle">OpenCV + PyAV</text>
+  <text x="101" y="180" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle">Exact Timestamps</text>
+  <text x="101" y="198" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle">SHA256 Fingerprint</text>
+
+  <!-- Stage 2 -->
+  <rect x="206" y="78" width="220" height="154" rx="10" fill="#102033" stroke="#2585FF" stroke-width="1.5"/>
+  <text x="316" y="102" fill="#38BDF8" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">2. SHARED PERCEPTION</text>
+  <text x="222" y="125" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• CLIP ViT-B/32 (16/8-bin)</text>
+  <text x="222" y="145" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• R3D-18 Kinetics-400 (0.55 gate)</text>
+  <text x="222" y="165" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• SSDLite320 + Detection QC</text>
+  <text x="222" y="185" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• RefinedByteStyle + OSNet-AIN</text>
+  <text x="222" y="205" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• BLIP-base Frame Captioner</text>
+  <text x="222" y="222" fill="#7DD3FC" font-family="Consolas, monospace" font-size="10">Native BBox Rescaling</text>
+
+  <!-- Stage 3 -->
+  <rect x="456" y="78" width="240" height="154" rx="10" fill="#102033" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="576" y="102" fill="#C084FC" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">3. CORE FEATURE MODULES</text>
+  <text x="472" y="125" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F01–F03 Timeline &amp; Sequence</text>
+  <text x="472" y="145" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F04–F06 Graph &amp; Object Memory</text>
+  <text x="472" y="165" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F07–F09 Chains, Replay &amp; Graph</text>
+  <text x="472" y="185" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F10 HDEAP Hypothesis Pipeline</text>
+  <text x="472" y="205" fill="#FCA5A5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F11 MARS Forensics (Isolated)</text>
+  <text x="472" y="222" fill="#94A3B8" font-family="Consolas, monospace" font-size="10">Active V6–V10 Checkpoints</text>
+
+  <!-- Stage 4 -->
+  <rect x="726" y="78" width="200" height="154" rx="10" fill="#102033" stroke="#10B981" stroke-width="1.5"/>
+  <text x="826" y="102" fill="#34D399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">4. ORCHESTRATION</text>
+  <text x="742" y="126" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Intelligent Query Router</text>
+  <text x="742" y="146" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• UnifiedEventObjectGraph</text>
+  <text x="742" y="166" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• EvidenceFusionEngine</text>
+  <text x="742" y="186" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Temporal Memory</text>
+  <text x="742" y="206" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• PreWebHardenedAPI</text>
+  <text x="742" y="222" fill="#6EE7B7" font-family="Consolas, monospace" font-size="10">Single-Worker _gpu_lock</text>
+
+  <!-- Stage 5 -->
+  <rect x="956" y="78" width="198" height="154" rx="10" fill="#102033" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="1055" y="102" fill="#FBBF24" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">5. EXPLAIN &amp; RETRIEVE</text>
+  <text x="970" y="126" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F12 Qwen3-1.7B QLoRA</text>
+  <text x="970" y="146" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Qwen3-4B Bilingual</text>
+  <text x="970" y="166" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  Explanation (EN / বাংলা)</text>
+  <text x="970" y="188" fill="#7DD3FC" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• F13 Evidence-RAG</text>
+  <text x="970" y="206" fill="#94A3B8" font-family="Consolas, monospace" font-size="9.5">  MiniLM + SQLite FTS5</text>
+  <text x="970" y="222" fill="#FDE68A" font-family="Consolas, monospace" font-size="9.5">  (Auxiliary Service)</text>
+
+  <!-- Arrows -->
+  <line x1="176" y1="154" x2="202" y2="154" stroke="#00C8FF" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="426" y1="154" x2="452" y2="154" stroke="#00C8FF" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="696" y1="154" x2="722" y2="154" stroke="#00C8FF" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="926" y1="154" x2="952" y2="154" stroke="#00C8FF" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bottom Frontend & Governance Layer -->
+  <rect x="26" y="266" width="1128" height="134" rx="10" fill="#091526" stroke="#1E3A5F" stroke-width="1.3"/>
+  <text x="46" y="292" fill="#38BDF8" font-family="Consolas, monospace" font-size="12" font-weight="700">PRESENTATION, VERIFICATION &amp; SECURITY LAYER (React 19 + TypeScript + Vite + FastAPI /api/v1/*)</text>
+  <text x="46" y="318" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Synchronized Video Analysis Workstation (Portrait &amp; Landscape ResizeObserver BBox Alignment)  ·  Interactive Timeline  ·  React Flow Event Graph</text>
+  <text x="46" y="342" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• 5-Metric Person Count Differentiation (Detections · Active @ Playhead · Unique Track IDs · Max Simultaneous · Fragmentation Review)</text>
+  <text x="46" y="366" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Strict Epistemic Safeguards: F06 never auto-verifies interactions · F10 never auto-declares contradictions · F11 forensics isolated from semantic evidence</text>
+  <text x="46" y="388" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5">Security: 500 MiB upload cap · Per-tenant isolation · Rate limiting · Prompt-injection sanitizer · Recursive local-path redaction</text>
+</svg>

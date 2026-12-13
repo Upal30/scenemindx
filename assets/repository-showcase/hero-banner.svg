@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SceneMindX Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050C17"/>
+      <stop offset="55%" stop-color="#0B1829"/>
+      <stop offset="100%" stop-color="#0E223B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00C8FF"/>
+      <stop offset="60%" stop-color="#2585FF"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E3A5F" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Decorative Temporal Graph Motif on Right -->
+  <g opacity="0.88" stroke-linecap="round">
+    <line x1="870" y1="88" x2="975" y2="132" stroke="#00C8FF" stroke-opacity="0.45" stroke-width="2"/>
+    <line x1="975" y1="132" x2="1095" y2="92" stroke="#2585FF" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="975" y1="132" x2="1065" y2="218" stroke="#A855F7" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="870" y1="210" x2="975" y2="132" stroke="#00C8FF" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="870" y1="210" x2="1065" y2="218" stroke="#10B981" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="870" cy="88" r="14" fill="#0B1726" stroke="#00C8FF" stroke-width="2.5"/>
+    <circle cx="975" cy="132" r="20" fill="#102033" stroke="#00C8FF" stroke-width="3"/>
+    <circle cx="1095" cy="92" r="14" fill="#0B1726" stroke="#2585FF" stroke-width="2.5"/>
+    <circle cx="870" cy="210" r="13" fill="#0B1726" stroke="#10B981" stroke-width="2.5"/>
+    <circle cx="1065" cy="218" r="16" fill="#0B1726" stroke="#A855F7" stroke-width="2.5"/>
+    <text x="975" y="137" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">HDEAP</text>
+    <text x="870" y="92" fill="#7DD3FC" font-family="Consolas, monospace" font-size="10" text-anchor="middle">E1</text>
+    <text x="1095" y="96" fill="#93C5FD" font-family="Consolas, monospace" font-size="10" text-anchor="middle">E2</text>
+    <text x="870" y="214" fill="#6EE7B7" font-family="Consolas, monospace" font-size="10" text-anchor="middle">OBJ</text>
+    <text x="1065" y="222" fill="#D8B4FE" font-family="Consolas, monospace" font-size="10" text-anchor="middle">RAG</text>
+  </g>
+
+  <!-- Main Title Block -->
+  <text x="58" y="96" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="3">SCENEMIND<tspan fill="#00C8FF">X</tspan></text>
+  <rect x="58" y="114" width="240" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="58" y="156" fill="#E0F2FE" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="600">Evidence-Grounded Modular Video Intelligence</text>
+  <text x="58" y="188" fill="#94A3B8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400">Temporal Analysis, Object-Centric Memory, and Hypothesis-Driven Investigation</text>
+
+  <!-- Academic Affiliation Pill -->
+  <rect x="58" y="224" width="540" height="44" rx="8" fill="#0F2138" stroke="#1E4B7A" stroke-width="1.2"/>
+  <text x="76" y="251" fill="#CBD5E1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="500">Department of Computer Science and Engineering  ·  <tspan fill="#38BDF8" font-weight="700">East Delta University</tspan></text>
+</svg>
