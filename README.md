@@ -1,4 +1,4 @@
-[SceneMindX_README_Ready.md](https://github.com/user-attachments/files/36348814/SceneMindX_README_Ready.md)
+
 <!-- ===================================================== -->
 <!--                 SCENEMINDX HERO                       -->
 <!-- ===================================================== -->
